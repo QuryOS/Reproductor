@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <title>Reproductor</title>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <input id="search" type="search" placeholder="Buscar música" autocomplete="off">
+    <button id="btnAdd" class="icon" aria-label="Agregar música">＋</button>
+    <button id="btnSettings" class="icon" aria-label="Ajustes">⚙</button>
+    <input id="fileInput" type="file" accept="audio/*" multiple hidden>
+  </header>
+
+  <main>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <!-- Ventana emergente del reproductor -->
+  <section id="modal" class="modal" hidden>
+    <div class="backdrop" data-close="modal"></div>
+    <div class="sheet">
+      <button id="btnClose" class="icon close" aria-label="Minimizar">⌄</button>
+      <div class="disc big"></div>
+      <h2 id="title">—</h2>
+      <div class="seek">
+        <span id="tCur">0:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0">
+        <span id="tDur">0:00</span>
+      </div>
+      <div class="controls">
+        <button id="bShuffle" class="icon" aria-label="Aleatorio">⇄</button>
+        <button id="bPrev" class="icon" aria-label="Anterior">⏮</button>
+        <button id="bPlay" class="icon play" aria-label="Reproducir">▶</button>
+        <button id="bNext" class="icon" aria-label="Siguiente">⏭</button>
+        <button id="bRepeat" class="icon" aria-label="Repetir">↻</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Burbuja flotante: solo el disco -->
+  <button id="bubble" class="bubble" hidden aria-label="Abrir reproductor"><div class="disc"></div></button>
+
+  <!-- Ajustes -->
+  <section id="settings" class="modal" hidden>
+    <div class="backdrop" data-close="settings"></div>
+    <div class="sheet small">
+      <h2>Tema</h2>
+      <div id="themes" class="themes"></div>
+    </div>
+  </section>
+
+  <script src="js/db.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
