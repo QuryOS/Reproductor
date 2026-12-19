@@ -66,3 +66,8 @@ main{max-width:600px;margin:0 auto;padding:10px 8px}
 .ab{text-align:center;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:20px 16px}
 .lgo{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));display:grid;place-items:center;color:#fff}.lgo .i{width:30px;height:30px}
 .ab b{display:block;font-size:20px}.ab span{display:block;font-size:12px;color:var(--mut);margin:3px 0 12px}.ab p{font-size:15px;font-weight:600}.ab p a{color:var(--acc2)}.ab small{display:block;font-size:12px;color:var(--mut2);margin-top:10px;line-height:1.5}
+/* Sin sombreado de texto ni zoom por doble toque */
+*{-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+button,.sg,.mr,#bub,#tabs button,.seg button,.thg button{touch-action:manipulation}
