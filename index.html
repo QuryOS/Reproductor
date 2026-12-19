@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Música</title>
+<meta name="theme-color" content="#070d22" id="tc">
+<!--PWA--><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><!--/PWA-->
+<!--CSS--><link rel="stylesheet" href="css/style.css"><!--/CSS-->
+</head><body>
+<header><div><h1>Música</h1><p id="cnt">Tu biblioteca, sin anuncios</p></div>
+<div class="hr"><button class="gear" id="gear" aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><label class="add" aria-label="Agregar canciones"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Agregar</span><input type="file" id="f" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus" multiple></label></div></header>
+<div class="sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input id="q" type="search" placeholder="Buscar canción, artista o álbum" autocomplete="off"></div>
+<nav id="tabs"><button data-t="all" class="on">Todas</button><button data-t="fav">Favoritas</button></nav>
+<main><div id="list"></div>
+<div id="empty"><div class="big"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><p>Aún no tienes canciones</p><small>Toca "Agregar" y elige archivos de música de tu teléfono. Se guardan en la app y suenan sin internet.</small></div>
+<p id="st"></p></main>
+<p id="msg"></p>
+<div id="mini" hidden><div class="mp"><i id="mpb"></i></div><div class="mr"><div class="cv" id="mcv"></div><div class="mt"><b id="mtt"></b><span id="mar"></span></div><button id="mpp" aria-label="Reproducir o pausar"></button></div></div>
+<div id="full" hidden>
+<div class="fh"><button id="fc" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span>Reproduciendo</span><span class="sp"></span></div>
+<div class="fcv" id="fcv"></div>
+<div class="fi"><div><h2 id="ftt"></h2><p id="far"></p></div><button id="ffv" aria-label="Favorita"><svg class="i" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button></div>
+<div class="sk"><input type="range" id="sk" min="0" max="1000" value="0"><div class="tm"><span id="t1">0:00</span><span id="t2">0:00</span></div></div>
+<div class="cl"><button id="fsh" aria-label="Aleatorio"><svg class="i" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button><button id="fpv" aria-label="Anterior"><svg class="i" viewBox="0 0 24 24"><path d="M19 20L9 12l10-8z"/><path d="M5 19V5"/></svg></button><button id="fpp" class="pl" aria-label="Reproducir o pausar"></button><button id="fnx" aria-label="Siguiente"><svg class="i" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8z"/><path d="M19 5v14"/></svg></button><button id="frp" aria-label="Repetir"><svg class="i" viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button></div>
+</div>
+<div id="bub" hidden><div class="disc"></div><div class="lb" id="blb"></div></div>
+<div id="set" hidden>
+<div class="sh"><button id="sx" aria-label="Cerrar ajustes"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2>Ajustes</h2><span class="sp"></span></div>
+<div class="sbd">
+<h3>Tema</h3><div class="thg" id="thg"></div>
+<h3>Mini reproductor</h3>
+<div class="seg" id="sgm"><button data-m="bar">Barra</button><button data-m="bubble">Burbuja</button></div>
+<div id="bsz" hidden><p class="lb2">Tamaño de la burbuja</p><div class="seg" id="sgb"><button data-s="52">Pequeña</button><button data-s="64">Mediana</button><button data-s="80">Grande</button></div>
+<p class="hint">Arrástrala donde quieras. Un toque abre el reproductor y dos toques pausan o reanudan.</p></div>
+<h3>Reproducción</h3>
+<p class="lb2">Velocidad</p><div class="seg" id="sgr"><button data-r="0.75">0.75x</button><button data-r="1">1x</button><button data-r="1.25">1.25x</button><button data-r="1.5">1.5x</button><button data-r="2">2x</button></div>
+<p class="lb2">Temporizador de apagado</p>
+<select id="slp"><option value="0">Desactivado</option><option value="15">En 15 minutos</option><option value="30">En 30 minutos</option><option value="45">En 45 minutos</option><option value="60">En 1 hora</option><option value="90">En 1 hora y media</option><option value="end">Al terminar la canción</option></select><p class="hint" id="slh"></p>
+<p class="lb2">Ordenar canciones por</p>
+<select id="srt"><option value="title">Título</option><option value="artist">Artista</option><option value="recent">Más recientes</option></select>
+<h3>Almacenamiento</h3><p class="hint" id="sti"></p><button class="danger" id="wipe">Borrar toda la biblioteca</button>
+<h3>Acerca de</h3>
+<div class="ab"><div class="lgo"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><b>Música</b><span id="ver"></span><p id="cr"></p><small>Sin anuncios. Tus canciones se quedan en este dispositivo y no se envían a ningún servidor.</small></div>
+</div></div>
+<!--JS--><script src="js/app.js"></script><!--/JS-->
+</body></html>
