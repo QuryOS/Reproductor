@@ -5,14 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#121212">
   <title>Reproductor</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Reproductor">
   <link rel="stylesheet" href="css/themes.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20" fill="currentColor"/><path d="M5 19V5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-repeat-one" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3M11 10h1v4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+  </svg>
   <header class="top">
     <input id="search" type="search" placeholder="Buscar música" autocomplete="off">
-    <button id="btnAdd" class="icon" aria-label="Agregar música">＋</button>
-    <button id="btnSettings" class="icon" aria-label="Ajustes">⚙</button>
+    <button id="btnAdd" class="icon" aria-label="Agregar música"><svg class="ico"><use href="#i-plus"/></svg></button>
+    <button id="btnSettings" class="icon" aria-label="Ajustes"><svg class="ico"><use href="#i-settings"/></svg></button>
     <input id="fileInput" type="file" accept="audio/*" multiple hidden>
   </header>
 
@@ -25,7 +44,7 @@
   <section id="modal" class="modal" hidden>
     <div class="backdrop" data-close="modal"></div>
     <div class="sheet">
-      <button id="btnClose" class="icon close" aria-label="Minimizar">⌄</button>
+      <button id="btnClose" class="icon close" aria-label="Minimizar"><svg class="ico"><use href="#i-down"/></svg></button>
       <div class="disc big"></div>
       <h2 id="title">—</h2>
       <div class="seek">
@@ -34,11 +53,11 @@
         <span id="tDur">0:00</span>
       </div>
       <div class="controls">
-        <button id="bShuffle" class="icon" aria-label="Aleatorio">⇄</button>
-        <button id="bPrev" class="icon" aria-label="Anterior">⏮</button>
-        <button id="bPlay" class="icon play" aria-label="Reproducir">▶</button>
-        <button id="bNext" class="icon" aria-label="Siguiente">⏭</button>
-        <button id="bRepeat" class="icon" aria-label="Repetir">↻</button>
+        <button id="bShuffle" class="icon" aria-label="Aleatorio"><svg class="ico"><use href="#i-shuffle"/></svg></button>
+        <button id="bPrev" class="icon" aria-label="Anterior"><svg class="ico"><use href="#i-prev"/></svg></button>
+        <button id="bPlay" class="icon play" aria-label="Reproducir"><svg class="ico"><use href="#i-play"/></svg></button>
+        <button id="bNext" class="icon" aria-label="Siguiente"><svg class="ico"><use href="#i-next"/></svg></button>
+        <button id="bRepeat" class="icon" aria-label="Repetir"><svg class="ico"><use href="#i-repeat"/></svg></button>
       </div>
     </div>
   </section>

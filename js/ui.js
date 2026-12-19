@@ -12,14 +12,14 @@ const UI = (() => {
     list.innerHTML = '';
     const empty = $('empty');
     empty.hidden = view.length > 0;
-    empty.textContent = total ? 'Sin resultados.' : 'No hay música todavía. Toca ＋ para agregar canciones.';
+    empty.textContent = total ? 'Sin resultados.' : 'No hay música todavía. Usa el botón de agregar para subir canciones.';
     const frag = document.createDocumentFragment();
     for (const s of view) {
       const li = document.createElement('li');
       li.dataset.id = s.id;
       if (s.id === currentId) li.className = 'current';
       li.innerHTML = '<div class="disc mini"></div><span class="name"></span>' +
-                     '<button class="del icon" aria-label="Eliminar">✕</button>';
+                     '<button class="del icon" aria-label="Eliminar"><svg class="ico"><use href="#i-trash"/></svg></button>';
       li.querySelector('.name').textContent = s.name;
       frag.append(li);
     }
@@ -34,7 +34,7 @@ const UI = (() => {
 
   function setPlaying(p) {
     document.body.classList.toggle('playing', p);
-    $('bPlay').textContent = p ? '⏸' : '▶';
+    $('bPlay').querySelector('use').setAttribute('href', p ? '#i-pause' : '#i-play');
     $('bPlay').setAttribute('aria-label', p ? 'Pausar' : 'Reproducir');
   }
   function setTitle(t) { $('title').textContent = t || '—'; document.title = t ? t + ' · Reproductor' : 'Reproductor'; }
@@ -47,7 +47,7 @@ const UI = (() => {
   function setRepeat(mode) {
     const b = $('bRepeat');
     b.classList.toggle('active', mode > 0);
-    b.textContent = mode === 2 ? '↻¹' : '↻';
+    b.querySelector('use').setAttribute('href', mode === 2 ? '#i-repeat-one' : '#i-repeat');
   }
 
   function renderThemes(current, onPick) {

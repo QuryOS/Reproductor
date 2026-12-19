@@ -47,7 +47,7 @@
     if (c === 'settings') UI.hide('settings');
   });
 
-  /* --- Lista: tocar reproduce, ✕ elimina --- */
+  /* --- Lista: tocar reproduce, el icono de papelera elimina --- */
   $('list').addEventListener('click', async e => {
     const li = e.target.closest('li');
     if (!li) return;
@@ -83,4 +83,9 @@
   seek.addEventListener('change', () => { UI.seeking = false; });
 
   UI.initBubble(UI.openPlayer);
+
+  /* PWA: permite instalar la app y abrirla sin conexión (requiere http/https) */
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
 })();
